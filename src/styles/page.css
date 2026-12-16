@@ -1,0 +1,64 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  padding: calc(var(--nav-height) + 3rem) 1.5rem 5rem;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--bg);
+}
+
+.page-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+.page-header {
+  max-width: 720px;
+  margin-bottom: 2.25rem;
+}
+
+.page-header h1 {
+  font-size: clamp(2rem, 4.5vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.page-header p {
+  margin-top: 0.9rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.page a {
+  transition: color 0.2s var(--ease);
+}
+
+/* pages without a .page-header */
+.page > h1,
+.page > div > h1 {
+  text-align: center;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+
+.page > p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.narrow-center-text {
+  text-align: center;
+  width: 50%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: calc(var(--nav-height) + 2rem) 1.1rem 4rem;
+  }
+}

@@ -1,0 +1,222 @@
+.article-image-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 62vh;
+  min-height: 340px;
+  object-fit: cover;
+  z-index: 0;
+  /* scaled so the blur has no transparent edges */
+  transform: scale(1.06);
+  filter: blur(3px);
+}
+
+.article {
+  position: relative;
+  z-index: 1;
+  padding: calc(38vh + var(--nav-height)) 1.5rem 7rem;
+  font-family: var(--font-sans);
+  color: #262626;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(236, 235, 230, 0.1) 0,
+    rgba(236, 235, 230, 0.85) 30vh,
+    var(--bg) calc(38vh + 40px)
+  );
+  min-height: 100vh;
+}
+
+.article-markdown {
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.article-markdown > * + * {
+  margin-top: 1.35em;
+}
+
+.article-markdown h1 {
+  font-size: clamp(2.1rem, 5vw, 3.1rem);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.article-markdown h2 {
+  margin-top: 2.6em;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.article-markdown h3 {
+  margin-top: 2em;
+  font-size: 1.3rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.article-markdown h4 {
+  margin-top: 1.8em;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.article-markdown h2 + *,
+.article-markdown h3 + *,
+.article-markdown h4 + * {
+  margin-top: 0.75em;
+}
+
+.article-markdown strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.article-markdown a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-color: rgba(224, 64, 28, 0.4);
+  text-underline-offset: 3px;
+  transition:
+    color 0.2s var(--ease),
+    text-decoration-color 0.2s var(--ease);
+}
+
+.article-markdown a:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
+.article-markdown hr {
+  border: none;
+  height: 1px;
+  background: var(--border-strong);
+  margin: 3em 0;
+}
+
+.article-markdown ul,
+.article-markdown ol {
+  padding-left: 1.4em;
+}
+
+.article-markdown li + li {
+  margin-top: 0.4em;
+}
+
+.article-markdown li::marker {
+  color: var(--text-subtle);
+}
+
+.article-markdown img {
+  display: block;
+  max-width: 100%;
+  margin: 2em auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.article-markdown code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.12em 0.4em;
+  border-radius: 6px;
+}
+
+.article-code-block {
+  margin: 1.75em 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: #161616;
+}
+
+.article-code-block pre {
+  margin: 0 !important;
+  padding: 1.2rem 1.35rem !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  font-size: 0.9rem;
+}
+
+.article-code-block code {
+  font-family: var(--font-mono) !important;
+  color: inherit;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
+
+.article-markdown blockquote {
+  margin: 1.75em 0;
+  padding: 1rem 1.35rem;
+  border-left: 3px solid var(--border-strong);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface);
+  color: var(--text-muted);
+  overflow-x: auto;
+}
+
+.article-markdown blockquote > * + * {
+  margin-top: 0.8em;
+}
+
+.article-markdown table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.article-markdown th,
+.article-markdown td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.6rem 0.9rem;
+  text-align: left;
+}
+
+.article-markdown th {
+  font-weight: 600;
+  color: var(--text);
+  border-bottom-color: var(--border-strong);
+  background: var(--surface);
+}
+
+@media screen and (max-width: 768px) {
+  .article-image-header {
+    height: 42vh;
+    min-height: 240px;
+  }
+
+  .article {
+    font-size: 1.02rem;
+    padding: calc(22vh + var(--nav-height)) 1.1rem 5rem;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(236, 235, 230, 0.1) 0,
+      rgba(236, 235, 230, 0.85) 18vh,
+      var(--bg) calc(22vh + 30px)
+    );
+  }
+
+  .article-code-block pre {
+    font-size: 0.8rem;
+    padding: 1rem !important;
+  }
+}
