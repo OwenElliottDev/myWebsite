@@ -1,6 +1,6 @@
 # 🖥️ [owenelliott.dev](https://owenelliott.dev) 🖥️
 
-Welcome to the source code for my personal website! This is a NextJS site written in TypeScript where I add all my articles, music and other bits and bobs.
+Welcome to the source code for my personal website! This is a static site built with Vite, React and TypeScript where I add all my articles, music and other bits and bobs.
 
 ## Interesting aspects of the site
 
@@ -14,9 +14,13 @@ The fake directory structure is stored in a Map which provides the illusion of a
 
 ### How articles are rendered
 
-Articles are probably the more interesting part of the site, articles are done as SSG rendered dynamic routes. This means that an article name is used to dynamically route to a page which is then hydrated using code. Articles are generated from JSON that I have created and hosted on AWS.
+Each article is a markdown file in `src/articles/`, with its title, summary, hero image and tags in `src/utils/articleData.ts`. A single page component (`src/pages/article.tsx`) renders whichever one matches the URL.
 
-The JSON files that configure the articles are a list of objects that have a `type` property and a `content` property as well as some additional optional properties that provide things such as the language for the code blocks and the alt text for images.
+### Static output
+
+`npm run build` writes a plain static site to `dist/`. A small Vite plugin in `vite.config.ts` writes one HTML file per route (e.g. `articles/contemplation.html`) using the titles and descriptions in `src/routeMeta.ts`, so every URL loads directly on GitHub Pages and link previews show the right title and image. Routing after the first load is handled client-side by React Router.
+
+To add a page, add a `<Route>` in `src/App.tsx` and an entry in `src/routeMeta.ts`.
 
 ## Setup
 
@@ -28,8 +32,8 @@ To run the development server use `npm run dev`
 
 To format the code use `npm run format`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:5173](http://localhost:5173) with your browser to see the result.
 
 ## Building
 
-Run `npm run build`.
+Run `npm run build`, then `npm run preview` to check the output in `dist/`.
